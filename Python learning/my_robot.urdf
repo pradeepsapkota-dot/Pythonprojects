@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<robot name="scout_mini">
+    <material name="pink">
+        <color rgba="0.94 0.31 0.84 1.0"/>
+    </material>
+    <material name="grey">
+        <color rgba="0.7 0.7 0.7 1"/>
+    </material>
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <box size="0.612 0.580 0.245"/>
+            </geometry>
+            <origin xyz="0 0 0.1225" rpy="0 0 0"/>
+            <material name="pink"/>
+        </visual>
+    </link>
+
+    <link name="left_front_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.08" length="0.055"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0"/>
+            <material name="grey"/>
+        </visual>
+    </link>
+
+    <link name="right_front_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.08" length="0.055"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0"/>
+            <material name="grey"/>
+        </visual>
+    </link>
+
+    <link name="left_back_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.08" length="0.055"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0"/>
+            <material name="grey"/>
+        </visual>
+    </link>
+
+    <link name="right_back_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.08" length="0.055"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0"/>
+            <material name="grey"/>
+        </visual>
+    </link>
+
+    <joint name="base_left_front_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="left_front_link"/>
+        <origin xyz="0.306 0.290 -0.08" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <joint name="base_right_wheel_front_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="right_front_link"/>
+        <origin xyz="0.306 -0.290 -0.08" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <joint name="base_left_wheel_back_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="left_back_link"/>
+        <origin xyz="-0.306 0.290 -0.08" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <joint name="base_right_wheel_back_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="right_back_link"/>
+        <origin xyz="-0.306 -0.290 -0.08" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+</robot>

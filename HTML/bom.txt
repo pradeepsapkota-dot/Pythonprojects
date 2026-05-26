@@ -1,0 +1,5 @@
+Fairchild	M1
+NXP	Q1
+ROHM	R1
+ROHM	R2
+ROHM	R3

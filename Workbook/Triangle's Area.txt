@@ -1,0 +1,79 @@
+Triangle's Area
+Use this template:
+ 
+"""
+Trangle's Area when the Sides Are Known
+"""
+
+from math import sqrt
+
+
+def main():
+    line = input("Enter the length of the first side: ")
+    line = input("Enter the length of the second side: ")
+    line = input("Enter the length of the third side: ")
+
+    print("The triangle's area is ")
+
+
+if __name__ == "__main__":
+    main()
+
+ 
+When the lengths of the triangle's sides are known:
+triangle
+its area can be calculated using the formula:
+
+ 
+
+Formula
+where a, b, and c are the lengths of the triangle's sides and s is half of its semiperimeter, or, in other words:
+
+for
+
+Implement the function area, which uses the lengths of the triangle's sides as its parameters, and calculates the triangle's area, and a main program that asks for the lengths of the sides from the user and prints the result of the calculation. Note! The function does not print anything, all the printing happen in the main program. Only the calculations are performed in the function. You can use the program code template containing the printed texts.
+
+An example of how the program operates:
+
+
+Enter the length of the first side: 2.5
+Enter the length of the second side: 3
+Enter the length of the third side: 4.5
+The triangle's area is 3.5
+
+Programming tips:
+It is not necessary to check user input. You can assume that the input is always a positive number and the numbers form a legal triangle.
+
+Add the definition of the function to the code template file first. All the side lengths are relayed to the surface- area-calculating function as parameters, and the function returns the surface area to main program as a return value.
+
+When implementing the main program, pay special attention to how to handle the function's return value (store it into a variable or pass it as a parameter to the print command for printing).
+
+The main program prints the area to one decimal.
+
+There is a function sqrt for the calculation of square root in Python's math library, which can be used in your program by writing:
+
+from math import sqrt
+
+import commands are usually at the start of a program code file. After performing an import command, you can calculate the square root of the number x by calling the function:
+
+sqrt(x)
+
+Program:
+from math import sqrt
+
+def area(a, b, c):
+    s = (a + b + c) / 2
+    return sqrt(s * (s - a) * (s - b) * (s - c))
+
+
+def main():
+    a = float(input("Enter the length of the first side: "))
+    b = float(input("Enter the length of the second side: "))
+    c = float(input("Enter the length of the third side: "))
+
+    triangle_area = area(a, b, c)
+    print("The triangle's area is {:.1f}".format(triangle_area))
+
+
+if __name__ == "__main__":
+    main()

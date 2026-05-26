@@ -1,0 +1,86 @@
+Paracetamol Dosage
+Do not use the formula given in this assignment to administer paracetamol to anyone. The person who came up with this assignment is not a medical professional. The formula was found from the internet which pretty much defines its worth. Also, don't inject bleach. The source of that advice is not trustworthy either.
+Tempalte:
+
+"""
+Paracetamol/Panadol/Tylenol Dosing Advisor
+"""
+
+def main():
+    "Patient's weight (kg): "
+    "How much time has passed from the previous dose (full hours): "
+    "The total dose for the last 24 hours (mg): "
+    "The amount of Parasetamol to give to the patient: "
+
+    # calculate_dose assumes parameters to be of type int
+    # and they should be passed in the order: weight, time, total_doze_24
+    # (or more like the automated tests assume this)
+
+
+if __name__ == "__main__":
+    main()
+
+
+Parasetamol (also known as Panadol® or Tylenol®), a drug for pain and fever, can be administered to an adult patient in doses of 15 mg per kilogram of weight, once every six hours. The daily dose cannot be over 4000 mg.
+
+Implement a function calculate_dose, which calculates and returns a correct dose when the following initial values are given as parameters in the following order: patient's weight, the time from receiving the previous dose, the previous daily ratio. The function processes all information (including the weight) as integers.
+
+Add a function and the function call to the template, which includes the string literals needed by the program. Also implement a main program, which asks for the data from the user and prints the results of the calculation.
+
+Examples of how the program works:
+
+
+Patient's weight (kg): 50
+How much time has passed from the previous dose (full hours): 6
+The total dose for the last 24 hours (mg): 750
+The amount of Parasetamol to give to the patient: 750
+ 
+
+Patient's weight (kg): 80
+How much time has passed from the previous dose (full hours): 7
+The total dose for the last 24 hours (mg): 3600
+The amount of Parasetamol to give to the patient: 400
+ 
+
+Programming tips:
+
+When is it not possible to give medicine?
+
+If the maximum dose can't be given, how large a dose can be given?
+
+In which case is the daily maximum dose given?
+
+Program:
+def calculate_dose(weight, hours_since_last, total_last_24):
+    MAX_DAILY_DOSE = 4000       
+    DOSE_PER_KG = 15            
+    MIN_INTERVAL = 6            
+    
+    
+    dose = weight * DOSE_PER_KG
+
+    if hours_since_last < MIN_INTERVAL:
+        return 0
+    
+    if total_last_24 + dose > MAX_DAILY_DOSE:
+        dose = MAX_DAILY_DOSE - total_last_24
+    
+    if dose < 0:
+        dose = 0
+    
+    return dose
+
+
+def main():
+    weight = int(input("Patient's weight (kg): "))
+    hours = int(input("How much time has passed from the previous dose (full hours): "))
+    total_24 = int(input("The total dose for the last 24 hours (mg): "))
+    
+    dose = calculate_dose(weight, hours, total_24)
+    
+    print("The amount of Parasetamol to give to the patient:", dose)
+
+
+if __name__ == "__main__":
+    main()
+

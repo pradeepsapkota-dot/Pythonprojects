@@ -1,0 +1,6 @@
+a=input("Enter a sentence: ").strip()
+print("num of characters", len(a))
+words= a.split()
+print("number of words ", len(words))
+longest=max(words,key=len)
+print("Longest word",longest)

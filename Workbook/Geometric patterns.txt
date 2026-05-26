@@ -1,0 +1,204 @@
+Geometric patterns
+Learning goals
+
+Learning to find program parts that can be turned into functions. Rehearsing the creation of functions. Design your program using at least seven functions you defined by you. The main function does not count as one of them.
+
+ 
+
+With this code:
+
+"""
+Code template for geometric patterns.
+"""
+
+def menu():
+    """
+    Print a menu for user to select which geometric pattern to use in calculations.
+    """
+    while True:
+        answer = input("Enter the pattern's first letter or (q)uit: ")
+
+        if answer == "s":
+            # Replace this comment and "pass" with your function calls dealing
+            # with square.
+            pass
+
+        elif answer == "r": 
+            # Replace this comment and "pass" with your function calls dealing
+            # with rectangle.
+            pass
+
+        elif answer == "q":
+            return
+
+        else:
+            print("Incorrect entry, try again!")
+
+        # Empty row for the sake of readability.
+        print()
+
+def main():
+    menu()
+    print("Goodbye!")
+
+if __name__ == "__main__":
+    main()
+
+ 
+
+a. Square and rectangle
+Complete with the code of the program that prompts the user to select a geometric pattern (a square or a rectangle) and to enter the required dimensions. The program prints the circumference and area of the pattern to two decimal places. The program first prints a menu where the user can select their desired pattern or stop the program (s = square, r = rectangle and q = quit). This is the menu where the user returns after performing the previously selected action.
+
+If something other than n, s or q is entered, the program prints error message "Incorrect entry, try again!" and returns to the pattern selection. If a negative number or a zero is entered as a dimension, the user is asked to re-enter the value, using the same prompt as originally.
+
+An example of the functioning of the program:
+
+Enter the pattern's first letter or (q)uit: s
+Enter the length of the square's side: 2.2
+The circumference is 8.80
+The surface area is 4.84
+
+Enter the pattern's first letter or (q)uit: r
+Enter the length of the rectangle's side 1: -4
+Enter the length of the rectangle's side 1: 1.5
+Enter the length of the rectangle's side 2: -3.5
+Enter the length of the rectangle's side 2: 2.5
+The circumference is 8.00
+The surface area is 3.75
+
+Enter the pattern's first letter or (q)uit: y
+Incorrect entry, try again!
+
+Enter the pattern's first letter or (q)uit: s
+Enter the length of the square's side: 0
+Enter the length of the square's side: -3
+Enter the length of the square's side: 4
+The circumference is 16.00
+The surface area is 16.00
+
+Enter the pattern's first letter or (q)uit: q
+Goodbye!
+ 
+
+Plan how to divide the implemented program into functions. Invent descriptive names for functions and use one sentence to tell what each function does. Enter this description in a docstring comment in the beginning of the function. Comment in the docstring also also the parameter values and the return value of the function.
+
+Programming tips:
+
+Consider which of the program's functions are easy to name. A task that is easily and clearly named is usually an independent entity, which can be implemented as a function.
+
+Note: If you return the task without the b part (see below), the last test will fail. Both parts have to be implemented for all the tests to succeed.
+
+ 
+
+b. Circle
+Add to the program a new geometric pattern: a circle. The circle is selected from the menu with the c command.
+
+Enter the pattern's first letter or (q)uit: c
+Enter the circle's radius: 1.5
+The circumference is 9.42
+The surface area is 7.07
+
+Enter the pattern's first letter or (q)uit: q
+Goodbye!
+ 
+
+ 
+Programming tips:
+
+Earlier we have learned to use ready functions from the mathematic library. The math library also contains some mathematical constants. If you add line "from math import pi" in the beginning of your program you can use the name pi to access the approximate value of ππ.
+
+Another prossibility is to just add "import math". After that you can access the functions and constants of the math library with math. prefix: math.sqrt(2.0), math.pi etc.
+
+Also consider whether you implemented the previous part's solution in a way that made it easy to add a new pattern.
+
+
+Program:
+from math import pi
+
+def menu():
+    while True:
+        a= input("Enter the pattern's first letter or (q)uit: ")
+
+        if a== "s":
+            square()
+        elif a == "r":
+            rectangle()
+        elif a == "c":
+            circle()
+        elif a== "q":
+            return
+        else:
+            print("Incorrect entry, try again!")
+
+        print()
+
+
+def square():
+    side = get_positive_number("Enter the length of the square's side: ")
+    circumference = square_circumference(side)
+    area = square_area(side)
+    print_results(circumference, area)
+
+
+def square_circumference(side):
+    return 4 * side
+
+
+def square_area(side):
+    return side ** 2
+
+def rectangle():
+    side1 = get_positive_number("Enter the length of the rectangle's side 1: ")
+    side2 = get_positive_number("Enter the length of the rectangle's side 2: ")
+    circumference = rectangle_circumference(side1, side2)
+    area = rectangle_area(side1, side2)
+    print_results(circumference, area)
+
+
+def rectangle_circumference(a, b):
+    return 2 * (a + b)
+
+
+def rectangle_area(a, b):
+    return a * b
+
+
+
+def circle():
+    radius = get_positive_number("Enter the circle's radius: ")
+    circumference = circle_circumference(radius)
+    area = circle_area(radius)
+    print_results(circumference, area)
+
+
+def circle_circumference(radius):
+    return 2 * pi * radius
+
+
+def circle_area(radius):
+    return pi * (radius ** 2)
+
+
+def get_positive_number(prompt):
+    while True:
+        try:
+            value = float(input(prompt))
+            if value > 0:
+                return value
+        except ValueError:
+            pass
+        print(prompt, end="")
+
+
+def print_results(circumference, area):
+    print(f"The circumference is {circumference:.2f}")
+    print(f"The surface area is {area:.2f}")
+
+def main():
+    menu()
+    print("Goodbye!")
+
+
+if __name__ == "__main__":
+    main()
+
